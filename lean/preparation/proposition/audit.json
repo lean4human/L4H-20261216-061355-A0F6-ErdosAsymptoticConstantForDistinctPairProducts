@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to zero the interval is empty. At n equal to one, the singleton containing one is admissible and realizes size one.",
+      "clause": "extremal-size",
+      "conclusion": "The number returned is the maximum attainable size, because the interval contains exactly n natural numbers and the empty set is admissible.",
+      "definitions": "Sorting the finite set gives the increasing integer sequence of the paper. Nat.findGreatest selects the greatest feasible cardinality at most n.",
+      "dependencies": "The definition uses Nat.findGreatest and finite interval cardinality, with classical decidability for the existential feasibility predicate.",
+      "hypotheses": "Finset.Icc 1 n requires positivity and the inclusive upper bound. Every object maximized over satisfies PairProductDistinct.",
+      "nonvacuity": "The empty set supplies an attainable size even when the interval is empty. For larger n, one-element sets and the set of primes also qualify.",
+      "quantifiers": "For each natural n, a cardinality m is feasible if some finite set A meets all the conditions. The maximum is taken separately for each n.",
+      "scope_and_credit": "The interval and maximization are taken from the integer setup immediately above equation (1) on page 67. Only finite sets for each n enter this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the set containing one, two and four, the three strict products are two, four and eight. Adding a diagonal pair would introduce a second representation of four.",
+      "clause": "pairs-of-different-elements",
+      "conclusion": "The implication precisely states injectivity of the product map on the set of unordered pairs of different members.",
+      "definitions": "Strict order inside each pair counts each unordered pair of different factors once. Equality of products implies equality of the two sorted representatives.",
+      "dependencies": "The predicate uses natural multiplication and order. The interval hypothesis keeps the factors positive. The two strict inequalities are identical to the pinned upstream definition.",
+      "hypotheses": "All four values must be in A, with strict order in both pairs. A factor may occur in both pairs. In that case positivity gives cancellation.",
+      "nonvacuity": "Sets with fewer than two elements satisfy the predicate. The set containing one, two, three and six fails because the products of one with six and two with three coincide.",
+      "quantifiers": "The predicate universally compares two sorted pairs chosen from a single set, independently quantifying all four coordinates.",
+      "scope_and_credit": "Page 67 says “the products a_i a_j are all distinct” without an index range. The first question of Bloom’s index explicitly uses a < b, matching the pinned Formal Conjectures declaration and the frozen prose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a prime endpoint the prime itself contributes to the count. At zero and one the prime count is zero.",
+      "clause": "prime-count",
+      "conclusion": "Subtraction of the real casts equals the real excess in the conjecture. The expression therefore preserves its sign.",
+      "definitions": "Nat.primeCounting n is the count up to and including n. It uses the strictly-below counting function at n plus one.",
+      "dependencies": "The inclusive prime count is the Mathlib natural-number function Nat.primeCounting. The numerator uses ordinary real subtraction.",
+      "hypotheses": "The prime count and the finite extremum are both evaluated at the same natural n before they are cast to the reals.",
+      "nonvacuity": "Unique factorization makes the primes an admissible strict-pair set, so the prime-count baseline is attained by a feasible set for every n.",
+      "quantifiers": "For each n, the prime count in the numerator includes every prime up to and including the bound n.",
+      "scope_and_credit": "Both frozen translations state the inclusive prime count. Erdős explicitly defines the inclusive count on printed page 102 of the 1980 survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero candidate is excluded by the eventual positive lower bound. The source bounds also place any candidate limit in a finite closed interval.",
+      "clause": "positive-constant",
+      "conclusion": "The assertion seeks existence of the coefficient and convergence to it. The known two-sided bounds only control the size of the normalized excess.",
+      "definitions": "The coefficient is the real limit of the normalized excess. Convergence in the reals also makes this coefficient unique if it exists.",
+      "dependencies": "The positivity check uses real order and the published bound in equation (1). Erdős explicitly writes c > 0 for the same expansion in 1973, equation (10.2).",
+      "hypotheses": "Equation (1) on page 67 gives a positive uniform lower bound on the normalized excess for large n, forcing every real limit to be positive.",
+      "nonvacuity": "The known bounds place the normalized sequence in a nonempty interval of positive values eventually. They allow variation inside that interval.",
+      "quantifiers": "The target asks for a single real c independent of n. Its strict positivity is part of the existential assertion.",
+      "scope_and_credit": "The 1977 phrasing “Probably there is a c so that” signals a conjecture. The cited 1970 equation (4) already gives the expansion, so 1977 records the chosen source version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean’s values of the totalized expression at n equal to zero or one do not affect the limit along atTop. Eventually both powers and the quotient have their ordinary meanings.",
+      "clause": "limit-and-scale",
+      "conclusion": "The little-o remainder in equation (2) divided by the scale tends to zero, giving convergence to c. Conversely, the difference of the quotient and c tends to zero, yielding the source remainder.",
+      "definitions": "The scale is n to the power three quarters multiplied by the natural logarithm to the power negative three halves, equivalent to division by the positive three-halves power.",
+      "dependencies": "The expression uses Real.log, real powers and Filter.Tendsto from Mathlib. The same normalization appears in erdos_425.parts.i at the pinned Formal Conjectures revision.",
+      "hypotheses": "Both bases in the scale are real and positive once n is at least two. The two exponents and the outer division are kept distinct.",
+      "nonvacuity": "The scale is positive and tends to infinity. An estimate by positive constant multiples of it leaves the existence of a limit as a substantive condition.",
+      "quantifiers": "Tendsto with atTop on the natural numbers means that for every positive tolerance there is a threshold beyond which the normalized excess stays within that tolerance of c.",
+      "scope_and_credit": "The 1980 survey repeats the integer expansion in equation (6). On the same page, Alexander’s construction achieves linear size for separated products of reals, disproving the proposed sublinear estimate for that variant. Pach’s 2015 introduction records the two-sided scale for the equivalent four-distinct-elements formulation at r equal to two. Liu and Pach’s Theorem 1.1 concerns enumeration of sets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81e2dbaecb4bc34a8376b36b153f4ed5fe79303a8f78fc39291a8ab8bc10050d",
+  "repository": "lean4human/L4H-20261216-061355-A0F6-ErdosAsymptoticConstantForDistinctPairProducts",
+  "reviewer_operation": "site-review-XnkXb9Ghzf4g7XFvRQAPkwHRdVQHyEMkMLeEX3KiC_0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the integer interval, the extremum over admissible sets, the strict-pair condition, the inclusive prime count and the positive asymptotic coefficient in the first question of Erdős Problems 425. The 1977 scan gives the two exponents and the remainder scale in equation (2), and the earlier equation (1) forces a real limit to be positive. The 1973 equation (10.2) explicitly adds positivity. The 1977 text leaves the indices implicit. The recorded strict convention is explicit in Bloom’s index and the pinned Lean source. The asymptotic coefficient is also invariant under adding the diagonal products to the distinctness condition. To see this, put T equal to the integer part of n to the power one third. A collision with a diagonal forces the ratio of the two different factors to be a reduced rational square (p/q)^2 with p greater than q. For a fixed ratio greater than one any two occurrences must intersect, because y = r x and v = r u give x v = u y for two distinct admissible pairs when the occurrences are disjoint. Edges with that ratio lie on paths, so there are at most two occurrences. For p at most T, there are at most T squared choices of reduced p and q, so removing one endpoint per occurrence costs O(T^2) elements. For p greater than T the factors are d p^2 and d q^2, whose common squarefree part is at most n/T^2. Removing integers with a squarefree part at most n/T^2 costs at most the sum of sqrt(n/d) over positive integers d at most n/T^2, which is O(n/T). The total loss is O(n^(2/3)), little-o of the conjectured scale, and equality of two diagonal products already implies equality of their positive factors. Thus both conventions give the same normalized limit whenever either limit exists. The 1968–1969 theorem and the bounds in 1970, 1973 and 1980 support the scale. The lower bound is credited to Klein and Erdős in the Ramanujan reprint, page 132, and the 1969 Some applications of graph theory to number theory, page 78, beneath equation (4), explicitly mentions finite geometry. The 1977 citation records the selected source year and proposer, while earlier equations document earlier appearances. The registered background citations cover bounds, restatements and indexing, so none carries a complete-solution role. The collection tag and the number theory, combinatorics, research paper and conjecture tags match the recorded source, object and form. Both translations were checked against the frozen files and all 24 delimited expressions rendered with KaTeX 0.19.1.",
+  "source_digest": "1d1561b3674ac450ba66f61228f9f673d32ab2784d050936e34f1cf52f0d53c0",
+  "target_id": "proposition"
+}

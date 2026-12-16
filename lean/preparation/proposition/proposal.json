@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $F(n)$ be the largest size of a subset $A$ of $\\{1,\\ldots,n\\}$",
+      "id": "extremal-size",
+      "lean_fragment": "noncomputable def pairProductExtremal (n : ℕ) : ℕ := by\n  classical\n  exact Nat.findGreatest\n    (fun m => ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 n ∧ PairProductDistinct A ∧ A.card = m) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which the products $ab$, one for each $a,b\\in A$ with $a<b$, are all distinct.",
+      "id": "pairs-of-different-elements",
+      "lean_fragment": "def PairProductDistinct (A : Finset ℕ) : Prop :=\n  ∀ ⦃a b c d : ℕ⦄,\n    a ∈ A → b ∈ A → c ∈ A → d ∈ A → a < b → c < d →\n      a * b = c * d → a = c ∧ b = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\pi(n)$ for the number of primes at most $n$",
+      "id": "prime-count",
+      "lean_fragment": "(Nat.primeCounting n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive real constant $c$ such that",
+      "id": "positive-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(n)=\\pi(n)+(c+o(1))n^{3/4}(\\log n)^{-3/2}\\qquad(n\\to\\infty).",
+      "id": "limit-and-scale",
+      "lean_fragment": "    Tendsto\n      (fun n : ℕ =>\n        ((pairProductExtremal n : ℝ) - (Nat.primeCounting n : ℝ)) /\n          ((n : ℝ) ^ ((3 : ℝ) / 4) * (Real.log n) ^ (-(3 : ℝ) / 2)))\n      atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9e123577ed2228fbe9d02ee64f473cbd5e25b6f",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean target specify the maximum over subsets of the positive integers up to the given bound, with one product per pair of different members. The target expresses the secondary asymptotic term as a limit.",
+      "credit": "Paul Erdős stated this conjecture in the cited 1977 chapter and gave the upper bound in his earlier work. He credits Esther Klein, jointly with himself, for the lower bound via finite geometry. Thomas F. Bloom’s index makes the convention on pairs explicit.",
+      "motivation": "The primes give a baseline for how large a set of integers with distinct pair products can be. Known bounds give the scale of the excess. The conjecture asks whether the normalized excess settles to a single positive constant.",
+      "statement": "Does there exist a positive real constant $c$ such that\n\n$$\nF(n)=\\pi(n)+(c+o(1))n^{3/4}(\\log n)^{-3/2}\\qquad(n\\to\\infty).\n$$",
+      "title": "Erdős’s asymptotic constant for distinct pair products"
+    },
+    "zh": {
+      "contribution": "双语题面和 Lean 目标明确了给定上界以内的正整数子集及其最大大小。每对不同元素只计一次乘积，Lean 用极限表达猜想的次项系数。",
+      "credit": "保罗·埃尔德什在所引的 1977 年章节陈述了该猜想，并在早期工作中证明了上界。他把使用有限几何得到的下界归功于埃丝特·克莱因和他自己。托马斯·布卢姆的索引明确了成对取因子的约定。",
+      "motivation": "素数集合为互异成对乘积的整数极值问题提供了基准。已知上下界确定了极值超过素数个数的量级。该猜想问归一化后的差是否趋向同一个正常数。",
+      "statement": "是否存在正常数 $c$，使得下式成立？\n\n$$\nF(n)=\\pi(n)+(c+o(1))n^{3/4}(\\log n)^{-3/2}\\qquad(n\\to\\infty).\n$$",
+      "title": "埃尔德什关于成对乘积互异的渐近常数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-061355-A0F6-ErdosAsymptoticConstantForDistinctPairProducts",
+  "review_scope": {
+    "boundary_cases": "The interval is empty at zero and a singleton is allowed at one. Equal-factor products are outside the strict-pair convention. Any early values of the normalized expression at zero or one are immaterial because the denominator is positive for n at least two.",
+    "correspondence": {
+      "conclusion": "For one positive real c, the difference between the extremal size and the prime count, divided by the scale n to the power three quarters over log n to the power three halves, tends to c.",
+      "correspondence": "Subtract the prime count and divide by the eventually positive scale. The source remainder is little-o of that same scale, so it becomes a sequence tending to zero. Multiplication by the scale gives the converse.",
+      "definitions": "The increasing positive integer sequence represents a finite subset of the inclusive interval. The extremum is its maximum cardinality under the distinct pair product condition as made explicit in Erdős Problems 425, first question.",
+      "hypotheses": "For a given size bound n, all four variables lie in the same finite set. Strict increasing order inside each pair chooses its unique ordered representative. The scale is positive eventually as n tends to infinity.",
+      "reviewer": "site-review-XnkXb9Ghzf4g7XFvRQAPkwHRdVQHyEMkMLeEX3KiC_0",
+      "scope": "This target is the integer asymptotic in equation (2). Page 67 separately asks about separated products of real and complex inputs. The varying number of factors is a separate question in earlier accounts and in Erdős Problems 425.",
+      "source_statement": "Erdős, Problems and results on combinatorial number theory III, section 9, printed page 67, PDF page 25, equation (2) beginning “Probably there is a c so that”, together with the integer setup and bounds in equation (1)."
+    },
+    "dependencies": "The Lean file imports Mathlib for finite sets, natural extrema and prime counts, real logarithms and powers, and filter convergence. The formal definitions and limit follow the pinned Formal Conjectures first subquestion. Elaboration and admission belong to the site and topic repository CI.",
+    "domains": "The extremum ranges over finite sets of natural numbers in the inclusive interval from one to n. The limit is along natural n at infinity and its values and coefficient are real.",
+    "nonvacuity": "The empty set makes cardinality zero feasible. All primes up to n form an admissible subset by unique factorization. The published positive lower bound controls the normalized excess but leaves its convergence undetermined.",
+    "preparer": "site-publication-f9e123577ed2228fbe9d02ee64f473cbd5e25b6f",
+    "reviewer": "site-review-XnkXb9Ghzf4g7XFvRQAPkwHRdVQHyEMkMLeEX3KiC_0",
+    "source_sha256": "1d1561b3674ac450ba66f61228f9f673d32ab2784d050936e34f1cf52f0d53c0",
+    "target_digest": "d836999dd62f07ef91ddd9458c62b249581eeb7a00688d3cb87e7759a4fecef0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, equation (2).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the asymptotic conjecture and proved the two-sided bounds on the order of the excess. His 1969 account credits Esther Klein and himself for the lower bound using finite geometry. The strict-pair convention follows Erdős Problems 425 and the corresponding Formal Conjectures statement.",
+    "revision": "f9e123577ed2228fbe9d02ee64f473cbd5e25b6f",
+    "sha256": "1d1561b3674ac450ba66f61228f9f673d32ab2784d050936e34f1cf52f0d53c0"
+  },
+  "source_digest": "1d1561b3674ac450ba66f61228f9f673d32ab2784d050936e34f1cf52f0d53c0",
+  "sources": {
+    "README.md": {
+      "sha256": "1d1561b3674ac450ba66f61228f9f673d32ab2784d050936e34f1cf52f0d53c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe product predicate, extremal function, and limit are adapted from\nFormalConjectures/ErdosProblems/425.lean at 9bc65daced6ad17f08f3fada894af359ce75c38b.\nCopyright 2026 The Formal Conjectures Authors. Licensed under Apache-2.0.\nhttps://www.apache.org/licenses/LICENSE-2.0\n-/\n\nopen Filter\n\n/-- Distinct unordered pairs of different elements have different products. -/\ndef PairProductDistinct (A : Finset ℕ) : Prop :=\n  ∀ ⦃a b c d : ℕ⦄,\n    a ∈ A → b ∈ A → c ∈ A → d ∈ A → a < b → c < d →\n      a * b = c * d → a = c ∧ b = d\n\n/-- The maximum size of such a subset of the integers from one to n. -/\nnoncomputable def pairProductExtremal (n : ℕ) : ℕ := by\n  classical\n  exact Nat.findGreatest\n    (fun m => ∃ A : Finset ℕ, A ⊆ Finset.Icc 1 n ∧ PairProductDistinct A ∧ A.card = m) n\n\n/-- The normalized excess over the prime count converges to a positive limit. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    Tendsto\n      (fun n : ℕ =>\n        ((pairProductExtremal n : ℝ) - (Nat.primeCounting n : ℝ)) /\n          ((n : ℝ) ^ ((3 : ℝ) / 4) * (Real.log n) ^ (-(3 : ℝ) / 2)))\n      atTop (nhds c)\n",
+    "state": "preparing",
+    "target_digest": "d836999dd62f07ef91ddd9458c62b249581eeb7a00688d3cb87e7759a4fecef0"
+  },
+  "target_id": "proposition"
+}
