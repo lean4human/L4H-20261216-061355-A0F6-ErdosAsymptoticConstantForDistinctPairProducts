@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-061355-A0F6-ErdosAsymptoticConstantForDistinctPairProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d836999dd62f07ef91ddd9458c62b249581eeb7a00688d3cb87e7759a4fecef0",
+      "source": {
+        "revision": "219e8e15c432dd4ab6f01e322efa6600e3e90e93",
+        "path": "README.md",
+        "sha256": "68d637bb86f1e64f162ec06a71916ddd411365383c4dddd3524d5b0c841a3f32",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, 1977, section 9, printed page 67, equation (2).",
+        "prior_credit": "Paul Erdős posed the asymptotic conjecture and proved the two-sided bounds on the order of the excess. His 1969 account credits Esther Klein and himself for the lower bound using finite geometry. The strict-pair convention follows Erdős Problems 425 and the corresponding Formal Conjectures statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive real constant $c$ such that\n\n$$\nF(n)=\\pi(n)+(c+o(1))n^{3/4}(\\log n)^{-3/2}\\qquad(n\\to\\infty).\n$$",
+          "title": "Erdős’s asymptotic constant for distinct pair products",
+          "value": "The limit tests whether the excess over the prime count has a single positive asymptotic coefficient at the known scale."
+        },
+        "zh": {
+          "statement": "是否存在正常数 $c$，使得下式成立？\n\n$$\nF(n)=\\pi(n)+(c+o(1))n^{3/4}(\\log n)^{-3/2}\\qquad(n\\to\\infty).\n$$",
+          "title": "埃尔德什关于成对乘积互异的渐近常数猜想",
+          "value": "在已知的次项尺度下，检验极值扣除素数个数后的差是否具有唯一的正渐近系数。"
+        }
+      }
+    }
+  }
 }
